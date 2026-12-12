@@ -55,9 +55,14 @@ export const errorHandler = (err, _req, res, _next) => {
     console.error("Unhandled Server Error:", err);
   }
 
+  const isUnexpectedProdError =
+    statusCode >= 500 &&
+    !err.isOperational &&
+    process.env.NODE_ENV === "production";
+
   const payload = {
     success: false,
-    message,
+    message: isUnexpectedProdError ? "Internal server error" : message,
   };
 
   if (errors) {

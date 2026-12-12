@@ -96,7 +96,7 @@ PORT=5000
 MONGODB_URL=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>
 JWT_SECRET=replace_with_a_strong_random_secret
 JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://localhost:5173,https://chorons.vercel.app
 ```
 
 > Note: `Server/config/env.js` loads `Server/.env` first and falls back to the workspace root `.env` without overwriting existing keys. Never commit real credentials or secrets.
