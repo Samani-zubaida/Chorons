@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beige: #DBD8CD;
+  --color-sage: #A4B18B;
+  --color-muted-green: #588158;
+  --color-forest: #3B5B40;
+  --color-deep-green: #334E41;
+  --color-canvas: #F4F2EC;
+  --color-paper: #FCFBF8;
+  --color-ink: #2D312E;
+  --color-muted-ink: #636963;
+  --color-line: #D4D0C4;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(51, 78, 65, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+:focus-visible {
+  outline: 2px solid #3B5B40;
+  outline-offset: 2px;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
