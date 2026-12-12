@@ -198,6 +198,9 @@ export default function InstructorDashboardPage() {
                     <img
                       src={lec.course.image}
                       alt={lec.course.name}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                       className="h-12 w-16 shrink-0 rounded border border-[#D4D0C4] object-cover"
                     />
                   ) : (

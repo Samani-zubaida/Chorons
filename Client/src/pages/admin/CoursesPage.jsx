@@ -164,6 +164,9 @@ export default function CoursesPage() {
                   <img
                     src={course.image}
                     alt={course.name}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                     className="h-full w-full object-cover"
                   />
                 ) : (

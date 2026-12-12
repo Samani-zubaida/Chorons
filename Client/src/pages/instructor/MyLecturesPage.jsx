@@ -75,6 +75,9 @@ export default function MyLecturesPage() {
             <img
               src={row.course.image}
               alt={row.course.name}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
               className="h-10 w-14 shrink-0 rounded border border-[#D4D0C4] object-cover"
             />
           ) : (

@@ -71,6 +71,9 @@ export default function InstructorLectureDetailsPage() {
             <img
               src={lecture.course.image}
               alt={lecture.course.name}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
               className="h-full w-full object-cover"
             />
           </div>

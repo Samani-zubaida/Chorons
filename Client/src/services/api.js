@@ -1,6 +1,22 @@
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+function resolveApiBaseUrl() {
+  const configured = import.meta.env.VITE_API_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "").replace(/\/api$/, "");
+  }
+
+  if (import.meta.env.DEV) {
+    return "http://localhost:5000";
+  }
+
+  console.error(
+    "VITE_API_URL is not configured. Set VITE_API_URL in your deployment environment variables."
+  );
+  return "";
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 const TOKEN_KEY = "chorons_auth_token";
 const USER_KEY = "chorons_auth_user";
@@ -33,7 +49,7 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 15000,
+  timeout: 45000,
 });
 
 api.interceptors.request.use(
