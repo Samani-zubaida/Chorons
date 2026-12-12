@@ -11,12 +11,6 @@ if (!process.env.JWT_SECRET) {
   process.exit(1);
 }
 
-if (process.env.NODE_ENV === "production" && !process.env.CLIENT_URL) {
-  console.warn(
-    "Warning: CLIENT_URL is not set. Set CLIENT_URL to your Vercel frontend URL to restrict CORS origins."
-  );
-}
-
 const PORT = process.env.PORT || 5000;
 
 await connectDB();
