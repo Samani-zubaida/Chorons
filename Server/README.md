@@ -111,7 +111,7 @@ npm start
 npm run dev
 ```
 
-The server listens on `http://localhost:5000` (or `PORT` from `.env`) and initializes all Mongoose unique/partial indexes before accepting requests.
+The server listens on `https://chorons.onrender.com` (or `PORT` from `.env`) and initializes all Mongoose unique/partial indexes before accepting requests.
 
 ---
 
@@ -387,7 +387,7 @@ All protected routes require header:
 
 1. Import `Server/postman_collection.json` into Postman.
 2. Start the server (`npm run dev` or `npm start`) and run `npm run seed`.
-3. Set collection variable `baseUrl` to `http://localhost:5000`.
+3. Set collection variable `baseUrl` to `https://chorons.onrender.com`.
 4. Run **Auth -> Admin Login** (automatically saves `adminToken` in collection variables) and **Auth -> Instructor Login** (saves `instructorToken`).
 5. Verify the key test scenarios:
    - Create course -> Add multiple batches -> Create instructor -> Schedule lecture (`201`).

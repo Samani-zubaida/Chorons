@@ -128,7 +128,7 @@ npm install
 Create a `.env` file inside the client directory:
 
 ```env
-VITE_API_URL=http://localhost:5000
+VITE_API_URL=https://chorons.onrender.com
 ```
 
 Start the frontend:

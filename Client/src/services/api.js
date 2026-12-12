@@ -1,19 +1,14 @@
 import axios from "axios";
 
+const DEFAULT_API_URL = "https://chorons.onrender.com";
+
 function resolveApiBaseUrl() {
   const configured = import.meta.env.VITE_API_URL?.trim();
   if (configured) {
     return configured.replace(/\/+$/, "").replace(/\/api$/, "");
   }
 
-  if (import.meta.env.DEV) {
-    return "http://localhost:5000";
-  }
-
-  console.error(
-    "VITE_API_URL is not configured. Set VITE_API_URL in your deployment environment variables."
-  );
-  return "";
+  return DEFAULT_API_URL;
 }
 
 const API_BASE_URL = resolveApiBaseUrl();
