@@ -1,0 +1,15 @@
+[build]
+  # The deployable frontend is the Vite + React app in Client/
+  base = "Client"
+  # Client/node_modules is committed from a Windows install (no execute bits,
+  # Windows-only native binaries for rollup/lightningcss/tailwind), so `npm ci`
+  # wipes it and reinstalls Linux dependencies from the lockfile before building.
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+# The app uses client-side routing (React Router BrowserRouter), so deep links
+# such as /admin/courses must fall back to index.html instead of returning 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
