@@ -36,6 +36,9 @@ export function formatTime12h(timeStr) {
 }
 
 export function getErrorMessage(error, fallback = "Something went wrong.") {
+  if (!error?.response && error?.request) {
+    return "Unable to reach the server. Please verify the backend service is running and accessible.";
+  }
   const data = error?.response?.data;
   if (data?.message) return data.message;
   if (Array.isArray(data?.errors) && data.errors.length > 0) {

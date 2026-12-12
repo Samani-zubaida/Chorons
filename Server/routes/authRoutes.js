@@ -18,7 +18,11 @@ const loginValidation = [
     .withMessage("Email is required")
     .isEmail()
     .withMessage("Please provide a valid email address"),
-  body("password").notEmpty().withMessage("Password is required"),
+  body("password")
+    .notEmpty()
+    .withMessage("Password is required")
+    .isString()
+    .withMessage("Password must be a string"),
   validateRequest,
 ];
 

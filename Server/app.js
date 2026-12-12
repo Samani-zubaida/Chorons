@@ -15,7 +15,9 @@ const app = express();
 app.set("trust proxy", 1);
 
 const DEFAULT_ALLOWED_ORIGINS = [
-  "https://chorons.onrender.com",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://chorons.vercel.app",
 ];
 
 const envOrigins = (process.env.CLIENT_URL || "")
