@@ -55,7 +55,6 @@ export default function InstructorDashboardPage() {
         </div>
       )}
 
-      {/* Welcome Header */}
       <div className="border-b border-[#D4D0C4] pb-5">
         <p className="text-xs font-medium uppercase tracking-wider text-[#588158]">
           Faculty Workspace
@@ -68,7 +67,6 @@ export default function InstructorDashboardPage() {
         </p>
       </div>
 
-      {/* Spotlight Next Lecture + Compact Metrics */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="flex flex-col justify-between rounded-lg border border-[#D4D0C4] border-t-4 border-t-[#3B5B40] bg-[#FCFBF8] p-6 lg:col-span-8">
           <div>
@@ -168,7 +166,6 @@ export default function InstructorDashboardPage() {
         </div>
       </div>
 
-      {/* Upcoming List */}
       <section className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-6">
         <div className="mb-4 flex items-center justify-between border-b border-[#E5E1D6] pb-3">
           <h3 className="text-base font-semibold text-[#334E41]">

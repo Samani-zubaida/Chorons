@@ -38,7 +38,6 @@ const authenticateUser = async (email, password, requiredRole = null) => {
   };
 };
 
-// POST /api/auth/login
 export const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -54,7 +53,6 @@ export const login = async (req, res, next) => {
   }
 };
 
-// POST /api/auth/admin/login
 export const adminLogin = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -70,7 +68,6 @@ export const adminLogin = async (req, res, next) => {
   }
 };
 
-// POST /api/auth/instructor/login
 export const instructorLogin = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -86,7 +83,6 @@ export const instructorLogin = async (req, res, next) => {
   }
 };
 
-// GET /api/auth/me
 export const getMe = async (req, res, next) => {
   try {
     res.status(200).json({

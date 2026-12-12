@@ -115,7 +115,6 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* Welcome & Quick Actions */}
       <div className="flex flex-col gap-4 border-b border-[#D4D0C4] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-[#588158]">
@@ -152,7 +151,6 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Asymmetric Statistics Row */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="flex flex-col justify-between rounded-lg border border-[#D4D0C4] border-l-4 border-l-[#3B5B40] bg-[#FCFBF8] p-5 lg:col-span-5">
           <div>
@@ -215,9 +213,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Main Content Split (7 / 5 asymmetric) */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Upcoming Lectures */}
         <section className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-6 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between border-b border-[#E5E1D6] pb-3">
             <div>
@@ -288,7 +284,6 @@ export default function AdminDashboardPage() {
           )}
         </section>
 
-        {/* Right Column: Availability + Recent Courses */}
         <div className="space-y-6 lg:col-span-5">
           <section className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-5">
             <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -394,7 +389,6 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Recent Scheduling Activity */}
       <section className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-5">
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-base font-semibold text-[#334E41]">

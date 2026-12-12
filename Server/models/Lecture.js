@@ -21,7 +21,6 @@ const lectureSchema = new mongoose.Schema(
       type: Date,
       required: [true, "Lecture date is required"],
     },
-    // Canonical UTC calendar date string (YYYY-MM-DD) used for timezone-safe conflict detection
     dateKey: {
       type: String,
       required: [true, "Normalized dateKey is required"],
@@ -45,7 +44,6 @@ const lectureSchema = new mongoose.Schema(
       },
       default: "scheduled",
     },
-    // Tracks whether this lecture occupies the instructor's calendar date slot
     isActive: {
       type: Boolean,
       default: true,
@@ -79,7 +77,6 @@ lectureSchema.pre("validate", function () {
   this.isActive = this.status !== "cancelled";
 });
 
-// Atomic database-level guard: at most one active lecture per instructor per calendar date
 lectureSchema.index(
   { instructor: 1, dateKey: 1 },
   {

@@ -76,7 +76,6 @@ const validateReferencesInSession = async ({
   return { instructor, course, batch };
 };
 
-// POST /api/admin/lectures
 export const scheduleLecture = async (req, res, next) => {
   const courseId = req.body.courseId || req.body.course;
   const batchId = req.body.batchId || req.body.batch;
@@ -165,7 +164,6 @@ export const scheduleLecture = async (req, res, next) => {
   }
 };
 
-// GET /api/admin/lectures
 export const getAllLectures = async (req, res, next) => {
   try {
     const filter = {};
@@ -218,7 +216,6 @@ export const getAllLectures = async (req, res, next) => {
   }
 };
 
-// GET /api/admin/lectures/:id
 export const getLectureById = async (req, res, next) => {
   try {
     const lecture = await populateLectureQuery(Lecture.findById(req.params.id));
@@ -237,7 +234,6 @@ export const getLectureById = async (req, res, next) => {
   }
 };
 
-// PUT /api/admin/lectures/:id
 export const updateLecture = async (req, res, next) => {
   const session = await mongoose.startSession();
   try {
@@ -355,7 +351,6 @@ export const updateLecture = async (req, res, next) => {
   }
 };
 
-// PATCH /api/admin/lectures/:id/cancel
 export const cancelLecture = async (req, res, next) => {
   const session = await mongoose.startSession();
   try {
@@ -391,7 +386,6 @@ export const cancelLecture = async (req, res, next) => {
   }
 };
 
-// DELETE /api/admin/lectures/:id
 export const deleteLecture = async (req, res, next) => {
   try {
     const lecture = await Lecture.findByIdAndDelete(req.params.id);

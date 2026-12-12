@@ -2,7 +2,6 @@ import User from "../models/User.js";
 import Lecture from "../models/Lecture.js";
 import ApiError from "../utils/ApiError.js";
 
-// GET /api/admin/instructors
 export const getAllInstructors = async (_req, res, next) => {
   try {
     const instructors = await User.find({ role: "instructor" })
@@ -19,7 +18,6 @@ export const getAllInstructors = async (_req, res, next) => {
   }
 };
 
-// POST /api/admin/instructors
 export const createInstructor = async (req, res, next) => {
   try {
     const { name, email, password, profileImage } = req.body;
@@ -48,7 +46,6 @@ export const createInstructor = async (req, res, next) => {
   }
 };
 
-// GET /api/admin/instructors/:id
 export const getInstructorById = async (req, res, next) => {
   try {
     const instructor = await User.findOne({
@@ -70,7 +67,6 @@ export const getInstructorById = async (req, res, next) => {
   }
 };
 
-// PUT /api/admin/instructors/:id
 export const updateInstructor = async (req, res, next) => {
   try {
     const instructor = await User.findOne({
@@ -114,7 +110,6 @@ export const updateInstructor = async (req, res, next) => {
   }
 };
 
-// DELETE /api/admin/instructors/:id
 export const deleteInstructor = async (req, res, next) => {
   try {
     const instructor = await User.findOne({
@@ -150,7 +145,6 @@ export const deleteInstructor = async (req, res, next) => {
   }
 };
 
-// GET /api/instructor/lectures
 export const getMyLectures = async (req, res, next) => {
   try {
     const filter = { instructor: req.user._id };
@@ -181,7 +175,6 @@ export const getMyLectures = async (req, res, next) => {
   }
 };
 
-// GET /api/instructor/lectures/:id
 export const getMyLectureById = async (req, res, next) => {
   try {
     const lecture = await Lecture.findById(req.params.id)
@@ -209,7 +202,6 @@ export const getMyLectureById = async (req, res, next) => {
   }
 };
 
-// GET /api/instructor/profile
 export const getMyProfile = async (req, res, next) => {
   try {
     res.status(200).json({

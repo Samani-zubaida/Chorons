@@ -16,7 +16,6 @@ const router = express.Router();
 
 router.use(protect, authorize("admin"));
 
-// Nested batch routes: /api/admin/courses/:courseId/batches
 router.use("/:courseId/batches", courseBatchRouter);
 
 router.post(

@@ -39,7 +39,6 @@ export default function Modal({ isOpen, onClose, title, children }) {
     );
   }
 
-  // Fallback for browsers without <dialog closedby="any">
   function handlePointerDown(event) {
     if ("closedBy" in HTMLDialogElement.prototype) return;
     pressedOutsideRef.current = dialogRef.current

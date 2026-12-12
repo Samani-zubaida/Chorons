@@ -3,7 +3,6 @@ import Batch from "../models/Batch.js";
 import Lecture from "../models/Lecture.js";
 import ApiError from "../utils/ApiError.js";
 
-// POST /api/admin/courses/:courseId/batches
 export const createBatch = async (req, res, next) => {
   try {
     const { courseId } = req.params;
@@ -30,7 +29,6 @@ export const createBatch = async (req, res, next) => {
   }
 };
 
-// GET /api/admin/courses/:courseId/batches
 export const getBatchesByCourse = async (req, res, next) => {
   try {
     const { courseId } = req.params;
@@ -54,7 +52,6 @@ export const getBatchesByCourse = async (req, res, next) => {
   }
 };
 
-// PUT /api/admin/batches/:batchId
 export const updateBatch = async (req, res, next) => {
   try {
     const batch = await Batch.findById(req.params.batchId);
@@ -79,7 +76,6 @@ export const updateBatch = async (req, res, next) => {
   }
 };
 
-// DELETE /api/admin/batches/:batchId
 export const deleteBatch = async (req, res, next) => {
   try {
     const batch = await Batch.findById(req.params.batchId);

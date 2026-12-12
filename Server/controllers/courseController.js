@@ -4,7 +4,6 @@ import Batch from "../models/Batch.js";
 import Lecture from "../models/Lecture.js";
 import ApiError from "../utils/ApiError.js";
 
-// POST /api/admin/courses
 export const createCourse = async (req, res, next) => {
   try {
     const { name, level, description, image } = req.body;
@@ -27,7 +26,6 @@ export const createCourse = async (req, res, next) => {
   }
 };
 
-// GET /api/admin/courses
 export const getAllCourses = async (_req, res, next) => {
   try {
     const courses = await Course.find()
@@ -44,7 +42,6 @@ export const getAllCourses = async (_req, res, next) => {
   }
 };
 
-// GET /api/admin/courses/:id
 export const getCourseById = async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id).populate(
@@ -73,7 +70,6 @@ export const getCourseById = async (req, res, next) => {
   }
 };
 
-// PUT /api/admin/courses/:id
 export const updateCourse = async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id);
@@ -100,7 +96,6 @@ export const updateCourse = async (req, res, next) => {
   }
 };
 
-// DELETE /api/admin/courses/:id
 export const deleteCourse = async (req, res, next) => {
   const session = await mongoose.startSession();
   try {

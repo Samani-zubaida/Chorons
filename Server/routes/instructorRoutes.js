@@ -14,7 +14,6 @@ import protect from "../middleware/authMiddleware.js";
 import authorize from "../middleware/roleMiddleware.js";
 import validateRequest from "../middleware/validateMiddleware.js";
 
-// Admin routes mounted at /api/admin/instructors
 export const adminInstructorRouter = express.Router();
 
 adminInstructorRouter.use(protect, authorize("admin"));
@@ -97,7 +96,6 @@ adminInstructorRouter.delete(
   deleteInstructor
 );
 
-// Instructor self-service routes mounted at /api/instructor
 export const instructorSelfRouter = express.Router();
 
 instructorSelfRouter.use(protect, authorize("instructor"));

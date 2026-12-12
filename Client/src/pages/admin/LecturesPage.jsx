@@ -61,7 +61,6 @@ export default function LecturesPage() {
         setCourses(courseRes.data?.data || []);
         setInstructors(instRes.data?.data || []);
       } catch {
-        // Main fetch handles errors
       }
     }
     loadOptions();
@@ -263,7 +262,6 @@ export default function LecturesPage() {
     },
   ];
 
-  // Build calendar cells for selected UTC month
   const firstDayWeekday = new Date(
     Date.UTC(calendarYear, calendarMonth, 1)
   ).getUTCDay();
@@ -351,7 +349,6 @@ export default function LecturesPage() {
         </div>
       </div>
 
-      {/* Filters */}
       <div className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>

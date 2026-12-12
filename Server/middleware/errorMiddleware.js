@@ -9,13 +9,11 @@ export const errorHandler = (err, _req, res, _next) => {
   let message = err.message || "Internal server error";
   let errors = err.errors || undefined;
 
-  // Invalid MongoDB ObjectId
   if (err.name === "CastError") {
     statusCode = 400;
     message = `Invalid ${err.path}: ${err.value}`;
   }
 
-  // Mongoose schema validation error
   if (err.name === "ValidationError") {
     statusCode = 400;
     const validationErrors = Object.values(err.errors).map((e) => ({
@@ -26,7 +24,6 @@ export const errorHandler = (err, _req, res, _next) => {
     errors = validationErrors;
   }
 
-  // MongoDB duplicate key error
   if (err.code === 11000) {
     statusCode = 409;
     const keyPattern = err.keyPattern || {};
@@ -45,7 +42,6 @@ export const errorHandler = (err, _req, res, _next) => {
     }
   }
 
-  // JWT errors
   if (err.name === "JsonWebTokenError" || err.name === "TokenExpiredError") {
     statusCode = 401;
     message = "Not authorized. Invalid or expired token.";

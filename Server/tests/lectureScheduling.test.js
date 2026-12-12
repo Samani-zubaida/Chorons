@@ -50,7 +50,6 @@ describe("Lecture Scheduling Backend API", () => {
       Lecture.init(),
     ]);
 
-    // Reset collections for deterministic integration testing
     await Promise.all([
       Lecture.deleteMany({}),
       Batch.deleteMany({}),
@@ -98,7 +97,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(adminRes.body.data.user.password, undefined);
     adminToken = adminRes.body.data.token;
 
-    // Instructor cannot login on admin endpoint
     const wrongRoleRes = await api("/api/auth/admin/login", {
       method: "POST",
       body: { email: "test.inst2@chorons.dev", password: "Password@123" },
@@ -113,7 +111,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(instRes.body.data.user.password, undefined);
     instructor2Token = instRes.body.data.token;
 
-    // Unauthenticated & role-mismatch protections
     const unauth = await api("/api/admin/courses");
     assert.equal(unauth.status, 401);
 
@@ -179,7 +176,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(b2A.status, 201);
     batch2AId = b2A.body.data._id;
 
-    // Course details includes both associated batches
     const courseDetail = await api(`/api/admin/courses/${course1Id}`, {
       token: adminToken,
     });
@@ -202,7 +198,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(createRes.body.data.password, undefined);
     instructor1Id = createRes.body.data._id;
 
-    // Duplicate email rejected with 409
     const dupRes = await api("/api/admin/instructors", {
       method: "POST",
       token: adminToken,
@@ -214,7 +209,6 @@ describe("Lecture Scheduling Backend API", () => {
     });
     assert.equal(dupRes.status, 409);
 
-    // Login as newly created instructor
     const loginRes = await api("/api/auth/login", {
       method: "POST",
       body: { email: "rahul.test@chorons.dev", password: "Password@123" },
@@ -224,7 +218,6 @@ describe("Lecture Scheduling Backend API", () => {
   });
 
   it("Scenario 4 & 5: Schedules lecture and blocks same instructor on same date across courses/batches & timezones", async () => {
-    // Schedule Rahul -> React Batch A on 2027-01-01
     const res1 = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -242,7 +235,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(res1.body.data.instructor.password, undefined);
     lecture1Id = res1.body.data._id;
 
-    // Attempt Rahul -> Node Batch B on 2027-01-01 (even non-overlapping evening slot)
     const conflictRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -261,7 +253,6 @@ describe("Lecture Scheduling Backend API", () => {
       message: "This instructor is already assigned to another lecture on this date.",
     });
 
-    // Attempt with ISO datetime on same UTC calendar date
     const isoConflictRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -276,7 +267,6 @@ describe("Lecture Scheduling Backend API", () => {
     });
     assert.equal(isoConflictRes.status, 409);
 
-    // Rejects mismatched batch/course
     const mismatchRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -291,7 +281,6 @@ describe("Lecture Scheduling Backend API", () => {
     });
     assert.equal(mismatchRes.status, 400);
 
-    // Rejects endTime <= startTime
     const badTimeRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -308,7 +297,6 @@ describe("Lecture Scheduling Backend API", () => {
   });
 
   it("Scenario 6 & 7: Allows different instructors on same date, and same instructor on different dates", async () => {
-    // Different instructor on 2027-01-01 -> allowed
     const diffInstRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -324,7 +312,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(diffInstRes.status, 201);
     lecture2Id = diffInstRes.body.data._id;
 
-    // Same instructor (Rahul) on 2027-01-02 -> allowed
     const diffDateRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -341,7 +328,6 @@ describe("Lecture Scheduling Backend API", () => {
   });
 
   it("Scenario 8: Instructor views only own lectures and cannot view another instructor's lecture", async () => {
-    // Even if instructor tries passing ?instructorId=instructor2Id, only their own lectures return
     const myLecturesRes = await api(
       `/api/instructor/lectures?instructorId=${instructor2Id}`,
       { token: instructor1Token }
@@ -355,19 +341,16 @@ describe("Lecture Scheduling Backend API", () => {
     assert.ok(myLecturesRes.body.data[0].course.name);
     assert.ok(myLecturesRes.body.data[0].batch.batchName);
 
-    // Instructor 1 accessing own lecture succeeds
     const ownDetail = await api(`/api/instructor/lectures/${lecture1Id}`, {
       token: instructor1Token,
     });
     assert.equal(ownDetail.status, 200);
 
-    // Instructor 1 accessing Instructor 2's lecture is forbidden (403)
     const otherDetail = await api(`/api/instructor/lectures/${lecture2Id}`, {
       token: instructor1Token,
     });
     assert.equal(otherDetail.status, 403);
 
-    // Instructor profile
     const profileRes = await api("/api/instructor/profile", {
       token: instructor1Token,
     });
@@ -377,7 +360,6 @@ describe("Lecture Scheduling Backend API", () => {
   });
 
   it("Scenario 9: Updating a lecture revalidates conflicts", async () => {
-    // Same date & instructor time update succeeds
     const okUpdate = await api(`/api/admin/lectures/${lecture1Id}`, {
       method: "PUT",
       token: adminToken,
@@ -386,7 +368,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(okUpdate.status, 200);
     assert.equal(okUpdate.body.data.startTime, "09:30");
 
-    // Moving Rahul's 2027-01-01 lecture to 2027-01-02 (already occupied by Rahul) fails with 409
     const conflictUpdate = await api(`/api/admin/lectures/${lecture1Id}`, {
       method: "PUT",
       token: adminToken,
@@ -403,7 +384,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(cancelRes.status, 200);
     assert.equal(cancelRes.body.data.status, "cancelled");
 
-    // Now Rahul can be scheduled on 2027-01-01 again
     const rescheduleRes = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -444,7 +424,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(created.length, 1);
     assert.equal(conflicts.length, 4);
 
-    // Verify DB has only 1 active lecture for that instructor & date
     const activeCount = await Lecture.countDocuments({
       instructor: instructor1Id,
       dateKey: targetDate,
@@ -472,7 +451,6 @@ describe("Lecture Scheduling Backend API", () => {
     });
     assert.equal(delCourseBlocked.status, 409);
 
-    // Filter lectures check
     const filtered = await api(
       `/api/admin/lectures?date=2027-02-15&instructor=${instructor1Id}&status=scheduled`,
       { token: adminToken }
@@ -480,7 +458,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(filtered.status, 200);
     assert.equal(filtered.body.data.length, 1);
 
-    // Delete all lectures for course1, then delete course1 safely (and its batches)
     const course1Lectures = await Lecture.find({ course: course1Id });
     for (const lec of course1Lectures) {
       const delLec = await api(`/api/admin/lectures/${lec._id}`, {
@@ -501,7 +478,6 @@ describe("Lecture Scheduling Backend API", () => {
   });
 
   it("covers remaining CRUD endpoints, edge-case validation, and concurrent updates", async () => {
-    // List & update instructor
     const listInst = await api("/api/admin/instructors", { token: adminToken });
     assert.equal(listInst.status, 200);
     assert.ok(listInst.body.data.length >= 1);
@@ -520,7 +496,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(updInst.status, 200);
     assert.equal(updInst.body.data.name, "Rahul Sharma Updated");
 
-    // List & update course, list & update batch
     const listCourses = await api("/api/admin/courses", { token: adminToken });
     assert.equal(listCourses.status, 200);
 
@@ -547,7 +522,6 @@ describe("Lecture Scheduling Backend API", () => {
     assert.equal(updBatch.status, 200);
     assert.equal(updBatch.body.data.batchName, "Node Batch B Updated");
 
-    // Invalid calendar date (Feb 30) & invalid ObjectId
     const badDate = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,
@@ -567,7 +541,6 @@ describe("Lecture Scheduling Backend API", () => {
     });
     assert.equal(badId.status, 400);
 
-    // Concurrent PUT updates targeting same instructor & same date
     const lA = await api("/api/admin/lectures", {
       method: "POST",
       token: adminToken,

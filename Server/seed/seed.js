@@ -62,7 +62,6 @@ const seedDatabase = async () => {
     Lecture.init(),
   ]);
 
-  // Clear existing data so seed can be re-run cleanly
   await Promise.all([
     Lecture.deleteMany({}),
     Batch.deleteMany({}),
@@ -70,17 +69,14 @@ const seedDatabase = async () => {
     User.deleteMany({}),
   ]);
 
-  // Create Admin
   const admin = await User.create(SEED_ADMIN);
 
-  // Create 5 Instructors (User pre-save hook hashes passwords)
   const instructors = [];
   for (const inst of SEED_INSTRUCTORS) {
     const created = await User.create(inst);
     instructors.push(created);
   }
 
-  // Create Sample Courses
   const courses = await Course.insertMany([
     {
       name: "React.js Frontend Mastery",
@@ -108,7 +104,6 @@ const seedDatabase = async () => {
     },
   ]);
 
-  // Create Multiple Batches per Course
   const batches = await Batch.insertMany([
     {
       course: courses[0]._id,

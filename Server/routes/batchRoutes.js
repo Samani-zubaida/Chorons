@@ -10,7 +10,6 @@ import protect from "../middleware/authMiddleware.js";
 import authorize from "../middleware/roleMiddleware.js";
 import validateRequest from "../middleware/validateMiddleware.js";
 
-// Mounted at /api/admin/courses/:courseId/batches
 export const courseBatchRouter = express.Router({ mergeParams: true });
 
 courseBatchRouter.use(protect, authorize("admin"));
@@ -45,7 +44,6 @@ courseBatchRouter.get(
   getBatchesByCourse
 );
 
-// Mounted at /api/admin/batches
 export const batchRouter = express.Router();
 
 batchRouter.use(protect, authorize("admin"));

@@ -211,7 +211,6 @@ export default function LectureFormPage() {
       </Link>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Scheduling Form */}
         <div className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-6 lg:col-span-7">
           <div className="mb-6 border-b border-[#E5E1D6] pb-4">
             <h2 className="text-lg font-semibold text-[#334E41]">
@@ -448,7 +447,6 @@ export default function LectureFormPage() {
           </form>
         </div>
 
-        {/* Instructor Availability Context Panel */}
         <aside className="rounded-lg border border-[#D4D0C4] bg-[#FCFBF8] p-5 lg:col-span-5 lg:self-start">
           <h3 className="text-base font-semibold text-[#334E41]">
             Instructor Schedule Reference

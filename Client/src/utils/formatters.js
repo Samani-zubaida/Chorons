@@ -1,4 +1,3 @@
-// Format UTC ISO date without shifting across local timezones
 export function formatLectureDate(dateValue) {
   if (!dateValue) return "—";
   const date = new Date(dateValue);
